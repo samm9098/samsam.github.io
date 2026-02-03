@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Mental: La Vida en México - Etapa 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f1f5f9;
+            font-family: 'Inter', sans-serif;
+        }
+        .mindmap-container {
+            position: relative;
+            width: 100%;
+            min-height: 1000px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem;
+        }
+        .node {
+            position: absolute;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            width: 240px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            z-index: 10;
+            border: 1px solid #e2e8f0;
+        }
+        .node:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            z-index: 20;
+        }
+        .node-img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            background: #cbd5e1;
+        }
+        .node-content {
+            padding: 12px;
+        }
+        .center-node {
+            background: #1e293b;
+            color: white;
+            width: 220px;
+            height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-radius: 50%;
+            border: 8px solid #3b82f6;
+            z-index: 30;
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+            overflow: hidden;
+        }
+        .branch-politica { border-top: 8px solid #ef4444; }
+        .branch-economia { border-top: 8px solid #22c55e; }
+        .branch-historia { border-top: 8px solid #f59e0b; }
+        .branch-ciencia { border-top: 8px solid #6366f1; }
+
+        /* Conectores SVG */
+        .svg-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        @media (max-width: 1024px) {
+            .mindmap-container { flex-direction: column; height: auto; padding: 1rem; }
+            .node { position: static; margin-bottom: 2rem; width: 100%; max-width: 400px; }
+            .center-node { position: static; margin-bottom: 2rem; }
+            .svg-layer { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="max-w-7xl mx-auto p-4">
+    <header class="text-center my-8">
+        <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight">Ciencias Sociales en México</h1>
+        <p class="text-lg text-slate-600">Actividad de Requisito 2 • Mapa Mental de la Etapa 1</p>
+    </header>
+
+    <div class="mindmap-container bg-slate-50 rounded-3xl border-2 border-dashed border-slate-300">
+        <!-- SVG para líneas conectoras -->
+        <svg class="svg-layer" id="connectors"></svg>
+
+        <!-- NODO CENTRAL -->
+        <div class="center-node" id="center">
+            <img 
+                src="https://images.unsplash.com/photo-1512813583646-302492167d30?q=80&w=300&h=300&auto=format&fit=crop" 
+                alt="México" 
+                class="w-20 h-20 rounded-full mb-2 border-2 border-white object-cover bg-slate-700"
+                onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=MEX&background=3b82f6&color=fff';"
+            >
+            <p class="font-bold text-sm leading-tight px-4 uppercase tracking-wider">La Vida en México</p>
+            <span class="text-[10px] opacity-75">Ciencias Sociales</span>
+        </div>
+
+        <!-- POLÍTICA (Superior Derecha) -->
+        <div class="node branch-politica" style="top: 10%; right: 10%;" id="n1">
+            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=400" alt="Justicia y Política" class="node-img">
+            <div class="node-content">
+                <h3 class="font-bold text-red-600 text-sm">POLÍTICA</h3>
+                <p class="text-[11px] font-semibold text-slate-700 mt-1">Poder y Gobierno</p>
+                <ul class="text-[10px] text-slate-500 mt-1 space-y-1">
+                    <li>• <b>Poder:</b> Coercitivo, Persuasivo, Económico.</li>
+                    <li>• <b>Aristóteles:</b> República vs Tiranía.</li>
+                    <li>• <b>Estado:</b> Institución de control social.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ECONOMÍA (Inferior Derecha) -->
+        <div class="node branch-economia" style="bottom: 10%; right: 10%;" id="n2">
+            <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&q=80&w=400" alt="Economía y Moneda" class="node-img">
+            <div class="node-content">
+                <h3 class="font-bold text-green-600 text-sm">ECONOMÍA</h3>
+                <p class="text-[11px] font-semibold text-slate-700 mt-1">Recursos y Valor</p>
+                <ul class="text-[10px] text-slate-500 mt-1 space-y-1">
+                    <li>• <b>Adam Smith:</b> Teoría Valor-Trabajo.</li>
+                    <li>• <b>Indicadores:</b> PIB y PNB.</li>
+                    <li>• <b>Sectores:</b> Primario, Industrial y Servicios.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- HISTORIA (Inferior Izquierda) -->
+        <div class="node branch-historia" style="bottom: 10%; left: 10%;" id="n3">
+            <img src="https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&q=80&w=400" alt="Antigüedad e Historia" class="node-img">
+            <div class="node-content">
+                <h3 class="font-bold text-amber-600 text-sm">HISTORIA</h3>
+                <p class="text-[11px] font-semibold text-slate-700 mt-1">Tiempo y Sociedad</p>
+                <ul class="text-[10px] text-slate-500 mt-1 space-y-1">
+                    <li>• <b>Heródoto:</b> Causas de los hechos.</li>
+                    <li>• <b>Marx:</b> Materialismo Histórico.</li>
+                    <li>• <b>Fuentes:</b> Primarias y Secundarias.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CIENCIAS SOCIALES (Superior Izquierda) -->
+        <div class="node branch-ciencia" style="top: 10%; left: 10%;" id="n4">
+            <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=80&w=400" alt="Investigación Social" class="node-img">
+            <div class="node-content">
+                <h3 class="font-bold text-indigo-600 text-sm">C. SOCIALES</h3>
+                <p class="text-[11px] font-semibold text-slate-700 mt-1">Conocimiento Científico</p>
+                <ul class="text-[10px] text-slate-500 mt-1 space-y-1">
+                    <li>• <b>Naturaleza:</b> Fáctica y Analítica.</li>
+                    <li>• <b>Positivismo:</b> Gabino Barreda y Comte.</li>
+                    <li>• <b>Sociología:</b> Durkheim y Hechos Sociales.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA REQUERIDO -->
+    <footer class="mt-8 bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+        <div class="grid md:grid-cols-2 gap-8">
+            <div>
+                <h2 class="text-lg font-bold text-slate-800 mb-3 border-b pb-1">Identificación del Estudiante</h2>
+                <div class="space-y-1 text-sm text-slate-600">
+                    <p><b>Alumno:</b> Jesus Samuel Torres Bonilla </p>
+                    <p><b>Matrícula:</b> 2213942</p>
+                    <p><b>Grupo:</b> 652</p>
+                    <p><b>Institución:</b> EIPTPL</p>
+                </div>
+            </div>
+            <div>
+                <h2 class="text-lg font-bold text-slate-800 mb-3 border-b pb-1">Referencias APA (7ma Ed.)</h2>
+                <ul class="text-[11px] text-slate-500 space-y-2 leading-tight">
+                    <li>Universidad Autónoma de Nuevo León. (2024). <i>La Vida en México: Política, Economía e Historia</i>. Monterrey, México: Editorial Universitaria.</li>
+                    <li>Unsplash. (2024). <i>Repositorio de imágenes de libre uso</i>. Recuperado de https://unsplash.com</li>
+                    <li>Academia de La Vida en México. (s.f.). <i>Presentación-LVM-Etapa 1</i>. Portal Nexus.</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+    function drawConnectors() {
+        const svg = document.getElementById('connectors');
+        const center = document.getElementById('center');
+        const nodes = ['n1', 'n2', 'n3', 'n4'];
+        
+        if (!center || !svg) return;
+        svg.innerHTML = '';
+        
+        const cx = center.offsetLeft + center.offsetWidth / 2;
+        const cy = center.offsetTop + center.offsetHeight / 2;
+
+        nodes.forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const ex = el.offsetLeft + el.offsetWidth / 2;
+            const ey = el.offsetTop + el.offsetHeight / 2;
+            
+            let color = "#cbd5e1";
+            if(el.classList.contains('branch-politica')) color = "#ef4444";
+            if(el.classList.contains('branch-economia')) color = "#22c55e";
+            if(el.classList.contains('branch-historia')) color = "#f59e0b";
+            if(el.classList.contains('branch-ciencia')) color = "#6366f1";
+
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('x1', cx);
+            line.setAttribute('y1', cy);
+            line.setAttribute('x2', ex);
+            line.setAttribute('y2', ey);
+            line.setAttribute('stroke', color);
+            line.setAttribute('stroke-width', '3');
+            line.setAttribute('stroke-dasharray', '8,4');
+            line.setAttribute('opacity', '0.4');
+            
+            svg.appendChild(line);
+        });
+    }
+
+    window.addEventListener('load', drawConnectors);
+    window.addEventListener('resize', drawConnectors);
+    // Re-dibujar periódicamente para asegurar conectores tras carga de imágenes
+    setTimeout(drawConnectors, 500);
+    setTimeout(drawConnectors, 2000);
+</script>
+
+</body>
+</html>
